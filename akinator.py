@@ -51,3 +51,29 @@ def bfs(root):
             queue.append(node.yes)
         if node.no:
             queue.append(node.no)
+
+
+def play_game(node):
+    if node.answer:
+        print(f"\n>>> Você pensou em: {node.answer}! <<<")
+        return
+
+    escolha = input(f"{node.question} (s/n): ").strip().lower()
+    
+    if escolha == 's':
+        play_game(node.yes)
+    else:
+        play_game(node.no)
+
+# Execução Principal 
+if __name__ == "__main__":
+    arvore_akinator = build_tree()
+    
+    print("=== ORDEM DE VISITA DFS (Profundidade) ===")
+    dfs(arvore_akinator)
+    
+    print("\n=== ORDEM DE VISITA BFS (Largura) ===")
+    bfs(arvore_akinator)
+    
+    print("\n=== INICIANDO JOGO DE ADIVINHAÇÃO ===")
+    play_game(arvore_akinator)
